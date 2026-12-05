@@ -66,8 +66,8 @@
         <opentelemetry.version>1.68.0</opentelemetry.version>
         <junit.version>6.1.3</junit.version>
         <jackson2.version>2.23.0</jackson2.version>
-        <webdrivermanager.version>6.4.0</webdrivermanager.version>
-        <appium.version>11.0.0</appium.version>
+        <webdrivermanager.version>6.4.1</webdrivermanager.version>
+        <appium.version>11.1.0</appium.version>
         <extentreports.version>5.1.2</extentreports.version>
         <datafaker.version>2.7.0</datafaker.version>
         <jcodec.version>0.2.5</jcodec.version>
