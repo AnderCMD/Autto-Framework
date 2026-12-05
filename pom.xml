@@ -69,7 +69,7 @@
         <webdrivermanager.version>6.4.0</webdrivermanager.version>
         <appium.version>11.0.0</appium.version>
         <extentreports.version>5.1.2</extentreports.version>
-        <datafaker.version>2.7.0</datafaker.version>
+        <datafaker.version>3.0.0</datafaker.version>
         <jcodec.version>0.2.5</jcodec.version>
         <rest-assured.version>6.3.0</rest-assured.version>
         <axe-core.version>4.14.1</axe-core.version>
