@@ -94,6 +94,13 @@ jobs:
           website: jdk.java.net
           release: "27"
 
+      # mvnw downloads Maven without retrying, so a network hiccup fails the job before any test runs.
+      - name: Cache the Maven distribution (wrapper)
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.m2/wrapper/dists
+          key: maven-wrapper-${{ runner.os }}-${{ hashFiles('.mvn/wrapper/maven-wrapper.properties') }}
+
       - name: Cache Maven repository
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
@@ -134,6 +141,13 @@ jobs:
         with:
           website: jdk.java.net
           release: ${{ env.JAVA_RELEASE }}
+
+      # mvnw downloads Maven without retrying, so a network hiccup fails the job before any test runs.
+      - name: Cache the Maven distribution (wrapper)
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.m2/wrapper/dists
+          key: maven-wrapper-${{ runner.os }}-${{ hashFiles('.mvn/wrapper/maven-wrapper.properties') }}
 
       - name: Cache Maven repository
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
