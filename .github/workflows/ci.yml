@@ -101,6 +101,16 @@ jobs:
           path: ~/.m2/wrapper/dists
           key: maven-wrapper-${{ runner.os }}-${{ hashFiles('.mvn/wrapper/maven-wrapper.properties') }}
 
+      - name: Download Maven if it is not cached (with retries)
+        shell: bash
+        run: |
+          for attempt in 1 2 3; do
+            ./mvnw --version && exit 0
+            echo "::warning::Maven download failed (attempt $attempt of 3)"
+            sleep 10
+          done
+          exit 1
+
       - name: Cache Maven repository
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
@@ -148,6 +158,16 @@ jobs:
         with:
           path: ~/.m2/wrapper/dists
           key: maven-wrapper-${{ runner.os }}-${{ hashFiles('.mvn/wrapper/maven-wrapper.properties') }}
+
+      - name: Download Maven if it is not cached (with retries)
+        shell: bash
+        run: |
+          for attempt in 1 2 3; do
+            ./mvnw --version && exit 0
+            echo "::warning::Maven download failed (attempt $attempt of 3)"
+            sleep 10
+          done
+          exit 1
 
       - name: Cache Maven repository
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
